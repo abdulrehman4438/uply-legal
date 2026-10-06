@@ -1,414 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service — Uply: Wash to Wake</title>
-    <meta name="description" content="Terms of Service for Uply: Wash to Wake iOS alarm app. Subscription details, usage guidelines, and legal terms.">
-    
-    <!-- Google Fonts: Outfit for modern UI -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        /* CSS Variables matching index.html */
-        :root {
-            --bg-color: #0A0813;
-            --surface-color: rgba(255, 255, 255, 0.03);
-            --surface-border: rgba(255, 255, 255, 0.07);
-            --primary-accent: #D7A6FF; /* Lavender */
-            --secondary-accent: #FEAD08; /* Sun Gold */
-            --success-color: #4ECDC4;
-            --text-color: #FFFFFF;
-            --muted-text: rgba(255, 255, 255, 0.6);
-            --font-sans: 'Outfit', sans-serif;
-            --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-sans);
-            line-height: 1.75;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Ambient Glow Blobs */
-        .glow-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(140px);
-            opacity: 0.12;
-            mix-blend-mode: screen;
-        }
-
-        .blob-lavender {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--primary-accent) 0%, rgba(215, 166, 255, 0) 70%);
-            top: -150px;
-            left: -150px;
-        }
-
-        .blob-gold {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, var(--secondary-accent) 0%, rgba(254, 173, 8, 0) 70%);
-            bottom: -100px;
-            right: -100px;
-        }
-
-        /* Header Navigation */
-        header {
-            width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(10, 8, 19, 0.75);
-            backdrop-filter: blur(25px);
-            border-bottom: 1px solid var(--surface-border);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            object-fit: cover;
-            box-shadow: 0 4px 12px rgba(215, 166, 255, 0.25);
-        }
-
-        .logo-text {
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: -0.5px;
-            color: var(--text-color);
-        }
-
-        .back-link {
-            color: var(--muted-text);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .back-link:hover {
-            color: var(--primary-accent);
-        }
-
-        /* Document Container */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 60px 24px 100px;
-        }
-
-        .legal-header {
-            margin-bottom: 40px;
-        }
-
-        .page-label {
-            display: inline-flex;
-            padding: 5px 12px;
-            background: rgba(215, 166, 255, 0.1);
-            color: var(--primary-accent);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            border-radius: 8px;
-            text-transform: uppercase;
-            border: 1px solid rgba(215, 166, 255, 0.15);
-            margin-bottom: 16px;
-        }
-
-        h1 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
-
-        .effective-date {
-            font-size: 14px;
-            color: var(--muted-text);
-        }
-
-        h2 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-top: 48px;
-            margin-bottom: 16px;
-            color: var(--primary-accent);
-            letter-spacing: -0.3px;
-        }
-
-        h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 28px;
-            margin-bottom: 10px;
-            color: var(--text-color);
-        }
-
-        p, li {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 14px;
-        }
-
-        ul, ol {
-            padding-left: 20px;
-            margin-bottom: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        /* Highlight Info Card */
-        .info-card {
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 16px;
-            padding: 24px;
-            margin: 24px 0;
-            backdrop-filter: blur(10px);
-        }
-
-        .info-card.highlight {
-            border-color: rgba(215, 166, 255, 0.2);
-            background: linear-gradient(135deg, rgba(215, 166, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-        }
-
-        .info-card.warning {
-            border-color: rgba(254, 173, 8, 0.2);
-            background: linear-gradient(135deg, rgba(254, 173, 8, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-
-        .badge.gold {
-            background: rgba(254, 173, 8, 0.12);
-            color: var(--secondary-accent);
-        }
-
-        .badge.green {
-            background: rgba(78, 205, 196, 0.12);
-            color: var(--success-color);
-        }
-
-        /* Plan grid */
-        .plan-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin: 24px 0;
-        }
-
-        .plan-card {
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 16px;
-            padding: 20px 24px;
-            backdrop-filter: blur(5px);
-        }
-
-        .plan-card .plan-name {
-            font-weight: 700;
-            font-size: 16px;
-            color: var(--text-color);
-            margin-bottom: 4px;
-        }
-
-        .plan-card .plan-price {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--primary-accent);
-            margin-bottom: 6px;
-        }
-
-        .plan-card .plan-detail {
-            font-size: 13px;
-            color: var(--muted-text);
-            line-height: 1.6;
-        }
-
-        a {
-            color: var(--primary-accent);
-            text-decoration: none;
-            transition: opacity 0.3s ease;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        strong {
-            color: var(--text-color);
-            font-weight: 600;
-        }
-
-        /* Table styles */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 24px 0;
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 14px;
-            overflow: hidden;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 14px 18px;
-            font-size: 14px;
-            border-bottom: 1px solid var(--surface-border);
-        }
-
-        th {
-            color: var(--primary-accent);
-            font-weight: 700;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: rgba(255, 255, 255, 0.01);
-        }
-
-        td {
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Footer */
-        footer {
-            width: 100%;
-            padding: 60px 8% 40px;
-            background: #06050B;
-            border-top: 1px solid var(--surface-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--muted-text);
-            font-size: 14px;
-            margin-top: 60px;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-logo img {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-        }
-
-        .footer-links a {
-            color: var(--muted-text);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-accent);
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 16px 24px;
-            }
-            h1 {
-                font-size: 30px;
-            }
-            .plan-grid {
-                grid-template-columns: 1fr;
-            }
-            table {
-                font-size: 13px;
-            }
-            th, td {
-                padding: 10px 12px;
-            }
-            footer {
-                flex-direction: column;
-                gap: 20px;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uply Terms of Service — App Use &amp; Subscriptions</title>
+<meta name="description" content="Terms for using Uply: Wash to Wake Alarm, subscription access, billing, cancellation and app limitations.">
+<link rel="canonical" href="https://abdulrehman4438.github.io/uply-legal/terms.html">
+<meta name="theme-color" content="#1c1a19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uply Terms of Service — App Use &amp; Subscriptions">
+<meta property="og:description" content="Terms for using Uply: Wash to Wake Alarm, subscription access, billing, cancellation and app limitations.">
+<meta property="og:url" content="https://abdulrehman4438.github.io/uply-legal/terms.html">
+<meta property="og:image" content="https://abdulrehman4438.github.io/uply-legal/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uply Wash to Wake alarm app for iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.jpg">
+<link rel="apple-touch-icon" href="assets/icon.jpg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://abdulrehman4438.github.io/uply-legal/#publisher", "name": "Uply", "url": "https://abdulrehman4438.github.io/uply-legal/", "logo": "https://abdulrehman4438.github.io/uply-legal/assets/icon.jpg"}, {"@type": "WebPage", "@id": "https://abdulrehman4438.github.io/uply-legal/terms.html#page", "url": "https://abdulrehman4438.github.io/uply-legal/terms.html", "name": "Uply Terms of Service \u2014 App Use & Subscriptions", "description": "Terms for using Uply: Wash to Wake Alarm, subscription access, billing, cancellation and app limitations.", "inLanguage": "en", "publisher": {"@id": "https://abdulrehman4438.github.io/uply-legal/#publisher"}}, {"@type": "SoftwareApplication", "@id": "https://abdulrehman4438.github.io/uply-legal/#app", "name": "Uply: Wash to Wake Alarm", "operatingSystem": "iOS", "applicationCategory": "HealthApplication", "url": "https://abdulrehman4438.github.io/uply-legal/", "downloadUrl": "https://apps.apple.com/app/id6783997365", "description": "An iPhone alarm app with Wash to Wake, Pushups and Object Hunt missions. An active subscription is required.", "author": {"@type": "Person", "name": "Abdul Rehman Ishaq"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Uply", "item": "https://abdulrehman4438.github.io/uply-legal/"}, {"@type": "ListItem", "position": 2, "name": "Uply Terms of Service \u2014 App Use & Subscriptions", "item": "https://abdulrehman4438.github.io/uply-legal/terms.html"}]}]}</script>
+<script src="site.js" defer>
+</script>
 </head>
 <body>
-
-    <!-- Ambient Glow Blobs -->
-    <div class="glow-bg">
-        <div class="blob blob-lavender"></div>
-        <div class="blob blob-gold"></div>
-    </div>
-
-    <!-- Navigation Header -->
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="assets/app-icon.png" alt="Uply App Icon" class="logo-icon">
-            <span class="logo-text">Uply</span>
-        </a>
-        <a href="index.html" class="back-link">← Back to Home</a>
-    </header>
-
-    <!-- Content -->
-    <div class="container">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<a class="brand" href="index.html" aria-label="Uply home">
+<img src="assets/icon.jpg" width="36" height="36" alt="">uply<span>Wash to Wake</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="wash-to-wake.html">How it works</a>
+<a href="index.html#missions">Missions</a>
+<a href="support.html">Help</a>
+</nav>
+<a class="button" data-download="navigation" href="https://apps.apple.com/app/id6783997365">
+<span aria-hidden="true">↗</span> Get Uply</a>
+</header>
+<main id="main">
+<article class="wrap article prose legal">    <div class="legal-content">
         <div class="legal-header">
             <div class="page-label">Legal</div>
             <h1>Terms of Service</h1>
-            <div class="effective-date">Effective Date: June 24, 2025 &nbsp;·&nbsp; Last Updated: June 24, 2025</div>
+            <div class="effective-date">Effective Date: June 24, 2025 &nbsp;·&nbsp; Last Updated: October 7, 2026</div>
         </div>
 
         <p>Please read these Terms of Service ("Terms") carefully before using Uply: Wash to Wake ("Uply", "the App"). By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.</p>
@@ -417,8 +51,10 @@
         <p>Uply: Wash to Wake is an iOS alarm application designed to help users wake up by requiring completion of physical wake-up missions before the alarm can be dismissed. The App is developed and published by Abdul Rehman.</p>
         <p>Current wake-up missions include:</p>
         <ul>
-            <li><strong>Wash to Wake:</strong> The user must wash their face with water and present their wet face to the camera. The App uses on-device image analysis to detect visual moisture cues.</li>
-            <li><strong>Pushups:</strong> The user must complete a set number of pushups. The App uses on-device body-pose tracking to verify rep completion.</li>
+            <li>
+<strong>Wash to Wake:</strong> The user must wash their face with water and present their wet face to the camera. The App uses on-device image analysis to detect visual moisture cues.</li>
+            <li>
+<strong>Pushups:</strong> The user must complete a set number of pushups. The App uses on-device body-pose tracking to verify rep completion.</li>
         </ul>
 
         <h2>2. Eligibility</h2>
@@ -445,18 +81,18 @@
         <div class="plan-grid">
             <div class="plan-card">
                 <div class="plan-name">Monthly Membership</div>
-                <div class="plan-price">$7.99 / month</div>
-                <div class="plan-detail">Billed monthly after a 3-day free trial. Auto-renews until cancelled.</div>
+                <div class="plan-price">Monthly billing</div>
+                <div class="plan-detail">Billed monthly. Local pricing and any offer eligibility are shown in the app. Auto-renews until cancelled.</div>
             </div>
             <div class="plan-card">
                 <div class="plan-name">Annual Membership</div>
-                <div class="plan-price">$59.99 / year</div>
-                <div class="plan-detail">Billed annually after a 3-day free trial. Auto-renews until cancelled. Save 37% compared to monthly.</div>
+                <div class="plan-price">Annual billing</div>
+                <div class="plan-detail">A 3-day trial is available for eligible users. Local pricing and terms are shown in the app. Auto-renews until cancelled.</div>
             </div>
         </div>
 
         <h3>4.2 Free Trial</h3>
-        <p>Monthly and Annual plans include a <strong>3-day free trial</strong>. You will not be charged during the trial period. If you do not cancel before the trial ends, your subscription will automatically convert to a paid subscription and your Apple ID will be charged.</p>
+        <p>The Annual plan includes a <strong>3-day free trial for eligible users</strong>. Confirm eligibility and the offer shown in the app before subscribing. You will not be charged during the trial period. If you do not cancel before the trial ends, your subscription will automatically convert to a paid subscription and your Apple ID will be charged.</p>
 
         <h3>4.3 Auto-Renewal</h3>
         <p>Monthly and Annual subscriptions <strong>automatically renew</strong> at the end of each billing period unless cancelled at least 24 hours before the current period ends. The renewal charge will be applied to your Apple ID account within 24 hours before the end of the current period.</p>
@@ -466,23 +102,25 @@
         <ol>
             <li>Open the <strong>Settings</strong> app on your iPhone</li>
             <li>Tap your <strong>name</strong> at the top</li>
-            <li>Tap <strong>Subscriptions</strong></li>
-            <li>Select <strong>Uply</strong> and tap <strong>Cancel Subscription</strong></li>
+            <li>Tap <strong>Subscriptions</strong>
+</li>
+            <li>Select <strong>Uply</strong> and tap <strong>Cancel Subscription</strong>
+</li>
         </ol>
         <p>Cancellation takes effect at the end of the current billing period. You will continue to have access to premium features until the period expires.</p>
 
         <h3>4.5 Refunds</h3>
         <p>Refund requests are handled exclusively by Apple. To request a refund, visit <a href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a> or contact Apple Support. Uply cannot process refunds directly.</p>
 
-        <h3>4.6 Free Tier</h3>
-        <p>Uply offers a free tier with limited features. The free tier includes advertisements served by Google AdMob and provides access to basic alarm functionality with the standard Wash to Wake mission and classic alarm tones.</p>
+        <h3>4.6 Subscription Access</h3>
+        <p>Downloading Uply is free. An active subscription is required to set alarms and use wake-up missions. The current subscription app does not include advertising.</p>
 
         <h2>5. Premium Features</h2>
         <p>Uply Premium unlocks the following features:</p>
         <ul>
             <li>Unlimited alarm schedules and weekday configurations</li>
             <li>All 15+ premium alarm tones</li>
-            <li>Verified Wash to Wake face scan with anti-cheat protection</li>
+            <li>Wash to Wake camera-based wet-face scan</li>
             <li>Live Pushup mission with AI body-pose tracking</li>
             <li>Wake history, streak tracking, and performance graphs</li>
             <li>Ad-free experience (no banner or interstitial ads)</li>
@@ -530,13 +168,33 @@
         <p>The App integrates the following third-party services:</p>
         <table>
             <thead>
-                <tr><th>Service</th><th>Purpose</th><th>Applies To</th></tr>
+                <tr>
+<th>Service</th>
+<th>Purpose</th>
+<th>Applies To</th>
+</tr>
             </thead>
             <tbody>
-                <tr><td>Apple StoreKit</td><td>Subscription management</td><td>All users</td></tr>
-                <tr><td>Google AdMob</td><td>Advertising</td><td>Free tier only</td></tr>
-                <tr><td>Apple HealthKit</td><td>Sleep data insights</td><td>Opted-in users</td></tr>
-                <tr><td>Apple WidgetKit</td><td>Home screen widgets</td><td>All users</td></tr>
+                <tr>
+<td>Apple StoreKit</td>
+<td>Subscription management</td>
+<td>All users</td>
+</tr>
+                <tr>
+<td>RevenueCat</td>
+<td>Purchase validation, entitlement management and restoration</td>
+<td>Subscription users</td>
+</tr>
+                <tr>
+<td>Apple HealthKit</td>
+<td>Sleep data insights</td>
+<td>Opted-in users</td>
+</tr>
+                <tr>
+<td>Apple WidgetKit</td>
+<td>Home screen widgets</td>
+<td>All users</td>
+</tr>
             </tbody>
         </table>
         <p>These services are governed by their own terms and privacy policies. We encourage you to review them independently.</p>
@@ -572,24 +230,36 @@
         <h2>17. Contact Us</h2>
         <p>If you have any questions about these Terms of Service, please contact us:</p>
         <div class="info-card">
-            <p><strong>Email:</strong> <a href="mailto:rehman.ishaq1177@gmail.com">rehman.ishaq1177@gmail.com</a></p>
-            <p><strong>Support Line (Text Only):</strong> <a href="sms:+14693569375">+1 (469) 356-9375</a></p>
-            <p style="margin-bottom:0"><strong>Developer:</strong> Abdul Rehman</p>
+            <p>
+<strong>Email:</strong> <a href="mailto:rehman.ishaq1177@gmail.com">rehman.ishaq1177@gmail.com</a>
+</p>
+            <p>
+<strong>Support Line (Text Only):</strong> <a href="sms:+14693569375">+1 (469) 356-9375</a>
+</p>
+            <p style="margin-bottom:0">
+<strong>Developer:</strong> Abdul Rehman</p>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-logo">
-            <img src="assets/app-icon.png" alt="Uply Logo">
-            <span style="font-weight: 800; font-size: 18px; color: #FFF;">Uply</span>
-        </div>
-        <p>&copy; 2026 Uply App. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-        </div>
-    </footer>
-
+</article>
+</main>
+<footer class="footer">
+<div>
+<a class="brand" href="index.html">uply</a>
+<p>A little water. A different morning.</p>
+<small>© 2026 Uply · Developed by Abdul Rehman Ishaq</small>
+</div>
+<nav aria-label="Footer">
+<a href="wash-to-wake.html">Wash to Wake</a>
+<a href="pushup-alarm.html">Pushups</a>
+<a href="object-hunt-alarm.html">Object Hunt</a>
+<a href="bedtime-app-blocker.html">Bedtime blocking</a>
+<a href="stop-snoozing.html">Snoozing guide</a>
+<a href="about.html">About &amp; press</a>
+<a href="support.html">Support</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+</footer>
 </body>
 </html>

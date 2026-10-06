@@ -1,354 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy — Uply: Wash to Wake</title>
-    <meta name="description" content="Privacy Policy for Uply: Wash to Wake iOS alarm app. Learn how we handle your data, permissions, and privacy.">
-    
-    <!-- Google Fonts: Outfit for modern UI -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        /* CSS Variables matching index.html */
-        :root {
-            --bg-color: #0A0813;
-            --surface-color: rgba(255, 255, 255, 0.03);
-            --surface-border: rgba(255, 255, 255, 0.07);
-            --primary-accent: #D7A6FF; /* Lavender */
-            --secondary-accent: #FEAD08; /* Sun Gold */
-            --success-color: #4ECDC4;
-            --text-color: #FFFFFF;
-            --muted-text: rgba(255, 255, 255, 0.6);
-            --font-sans: 'Outfit', sans-serif;
-            --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-sans);
-            line-height: 1.75;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Ambient Glow Blobs */
-        .glow-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(140px);
-            opacity: 0.12;
-            mix-blend-mode: screen;
-        }
-
-        .blob-lavender {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--primary-accent) 0%, rgba(215, 166, 255, 0) 70%);
-            top: -150px;
-            left: -150px;
-        }
-
-        .blob-gold {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, var(--secondary-accent) 0%, rgba(254, 173, 8, 0) 70%);
-            bottom: -100px;
-            right: -100px;
-        }
-
-        /* Header Navigation */
-        header {
-            width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(10, 8, 19, 0.75);
-            backdrop-filter: blur(25px);
-            border-bottom: 1px solid var(--surface-border);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            object-fit: cover;
-            box-shadow: 0 4px 12px rgba(215, 166, 255, 0.25);
-        }
-
-        .logo-text {
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: -0.5px;
-            color: var(--text-color);
-        }
-
-        .back-link {
-            color: var(--muted-text);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .back-link:hover {
-            color: var(--primary-accent);
-        }
-
-        /* Document Container */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 60px 24px 100px;
-        }
-
-        .legal-header {
-            margin-bottom: 40px;
-        }
-
-        .page-label {
-            display: inline-flex;
-            padding: 5px 12px;
-            background: rgba(215, 166, 255, 0.1);
-            color: var(--primary-accent);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            border-radius: 8px;
-            text-transform: uppercase;
-            border: 1px solid rgba(215, 166, 255, 0.15);
-            margin-bottom: 16px;
-        }
-
-        h1 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
-
-        .effective-date {
-            font-size: 14px;
-            color: var(--muted-text);
-        }
-
-        h2 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-top: 48px;
-            margin-bottom: 16px;
-            color: var(--primary-accent);
-            letter-spacing: -0.3px;
-        }
-
-        h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-top: 28px;
-            margin-bottom: 10px;
-            color: var(--text-color);
-        }
-
-        p, li {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 14px;
-        }
-
-        ul {
-            padding-left: 20px;
-            margin-bottom: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        /* Highlight Info Card */
-        .info-card {
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 16px;
-            padding: 24px;
-            margin: 24px 0;
-            backdrop-filter: blur(10px);
-        }
-
-        .info-card.highlight {
-            border-color: rgba(215, 166, 255, 0.2);
-            background: linear-gradient(135deg, rgba(215, 166, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            background: rgba(78, 205, 196, 0.12);
-            color: var(--success-color);
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-
-        /* Permission items grid */
-        .permission-grid {
-            display: grid;
-            gap: 16px;
-            margin: 24px 0;
-        }
-
-        .perm-item {
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 16px;
-            padding: 20px 24px;
-            backdrop-filter: blur(5px);
-        }
-
-        .perm-name {
-            font-weight: 700;
-            font-size: 16px;
-            color: var(--text-color);
-            margin-bottom: 6px;
-        }
-
-        .perm-why {
-            font-size: 14px;
-            color: var(--muted-text);
-            line-height: 1.6;
-        }
-
-        a {
-            color: var(--primary-accent);
-            text-decoration: none;
-            transition: opacity 0.3s ease;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        strong {
-            color: var(--text-color);
-            font-weight: 600;
-        }
-
-        /* Footer */
-        footer {
-            width: 100%;
-            padding: 60px 8% 40px;
-            background: #06050B;
-            border-top: 1px solid var(--surface-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--muted-text);
-            font-size: 14px;
-            margin-top: 60px;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-logo img {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-        }
-
-        .footer-links a {
-            color: var(--muted-text);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-accent);
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 16px 24px;
-            }
-            h1 {
-                font-size: 30px;
-            }
-            footer {
-                flex-direction: column;
-                gap: 20px;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uply Privacy Policy — Camera, Memories &amp; Subscriptions</title>
+<meta name="description" content="How Uply handles on-device camera analysis, local Morning Memories, Apple and RevenueCat subscriptions and support correspondence.">
+<link rel="canonical" href="https://abdulrehman4438.github.io/uply-legal/privacy.html">
+<meta name="theme-color" content="#1c1a19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uply Privacy Policy — Camera, Memories &amp; Subscriptions">
+<meta property="og:description" content="How Uply handles on-device camera analysis, local Morning Memories, Apple and RevenueCat subscriptions and support correspondence.">
+<meta property="og:url" content="https://abdulrehman4438.github.io/uply-legal/privacy.html">
+<meta property="og:image" content="https://abdulrehman4438.github.io/uply-legal/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uply Wash to Wake alarm app for iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.jpg">
+<link rel="apple-touch-icon" href="assets/icon.jpg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://abdulrehman4438.github.io/uply-legal/#publisher", "name": "Uply", "url": "https://abdulrehman4438.github.io/uply-legal/", "logo": "https://abdulrehman4438.github.io/uply-legal/assets/icon.jpg"}, {"@type": "WebPage", "@id": "https://abdulrehman4438.github.io/uply-legal/privacy.html#page", "url": "https://abdulrehman4438.github.io/uply-legal/privacy.html", "name": "Uply Privacy Policy \u2014 Camera, Memories & Subscriptions", "description": "How Uply handles on-device camera analysis, local Morning Memories, Apple and RevenueCat subscriptions and support correspondence.", "inLanguage": "en", "publisher": {"@id": "https://abdulrehman4438.github.io/uply-legal/#publisher"}}, {"@type": "SoftwareApplication", "@id": "https://abdulrehman4438.github.io/uply-legal/#app", "name": "Uply: Wash to Wake Alarm", "operatingSystem": "iOS", "applicationCategory": "HealthApplication", "url": "https://abdulrehman4438.github.io/uply-legal/", "downloadUrl": "https://apps.apple.com/app/id6783997365", "description": "An iPhone alarm app with Wash to Wake, Pushups and Object Hunt missions. An active subscription is required.", "author": {"@type": "Person", "name": "Abdul Rehman Ishaq"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Uply", "item": "https://abdulrehman4438.github.io/uply-legal/"}, {"@type": "ListItem", "position": 2, "name": "Uply Privacy Policy \u2014 Camera, Memories & Subscriptions", "item": "https://abdulrehman4438.github.io/uply-legal/privacy.html"}]}]}</script>
+<script src="site.js" defer>
+</script>
 </head>
 <body>
-
-    <!-- Ambient Glow Blobs -->
-    <div class="glow-bg">
-        <div class="blob blob-lavender"></div>
-        <div class="blob blob-gold"></div>
-    </div>
-
-    <!-- Navigation Header -->
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="assets/app-icon.png" alt="Uply App Icon" class="logo-icon">
-            <span class="logo-text">Uply</span>
-        </a>
-        <a href="index.html" class="back-link">← Back to Home</a>
-    </header>
-
-    <!-- Content -->
-    <div class="container">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<a class="brand" href="index.html" aria-label="Uply home">
+<img src="assets/icon.jpg" width="36" height="36" alt="">uply<span>Wash to Wake</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="wash-to-wake.html">How it works</a>
+<a href="index.html#missions">Missions</a>
+<a href="support.html">Help</a>
+</nav>
+<a class="button" data-download="navigation" href="https://apps.apple.com/app/id6783997365">
+<span aria-hidden="true">↗</span> Get Uply</a>
+</header>
+<main id="main">
+<article class="wrap article prose legal">    <div class="legal-content">
         <div class="legal-header">
             <div class="page-label">Legal</div>
             <h1>Privacy Policy</h1>
-            <div class="effective-date">Effective Date: June 24, 2025 &nbsp;·&nbsp; Last Updated: June 24, 2025</div>
+            <div class="effective-date">Effective Date: June 24, 2025 &nbsp;·&nbsp; Last Updated: October 7, 2026</div>
         </div>
 
         <div class="info-card highlight">
             <div class="badge">🔒 Offline-First</div>
-            <p style="margin-bottom:0">Uply: Wash to Wake is built with an <strong>offline-first architecture</strong>. Your camera feed, face scans, body-pose data, and alarm history are processed and stored entirely on your device. We do not operate servers that receive, store, or process your personal data.</p>
+            <p style="margin-bottom:0">Uply: Wash to Wake is built with an <strong>offline-first architecture</strong>. Face-wash and body-pose analysis run on your device. Alarm history and Morning Memories are stored locally. Apple processes purchases, and RevenueCat processes subscription information to validate and restore access, as described below.</p>
         </div>
 
         <h2>1. Introduction</h2>
@@ -360,24 +59,34 @@
         <h3>2.1 Information Processed On-Device Only</h3>
         <p>The following data is processed <strong>exclusively on your device</strong> using Apple's native frameworks. It is never transmitted to our servers or any third party:</p>
         <ul>
-            <li><strong>Camera Feed:</strong> Used in real-time for Wash to Wake (wet-face detection) and Pushup missions (body-pose tracking). Video frames are analyzed using Apple Vision and AVFoundation frameworks and are immediately discarded after processing. No images or video are saved, recorded, or uploaded.</li>
-            <li><strong>Face ID / Biometric Data:</strong> Used solely to authenticate Screen Time permission changes. Biometric data is handled entirely by Apple's LocalAuthentication framework and is never accessible to Uply.</li>
-            <li><strong>Health Data:</strong> If you grant HealthKit access, Uply reads sleep analysis data to display wake-up latency insights. This data stays on your device and within Apple's encrypted HealthKit container.</li>
-            <li><strong>Alarm Schedules &amp; Wake History:</strong> Your alarms, streaks, mission results, and achievement data are stored locally using Apple SwiftData. This data is never transmitted off your device.</li>
+            <li>
+<strong>Camera Feed:</strong> Used in real-time for Wash to Wake (wet-face detection) and Pushup missions (body-pose tracking). Video frames are analyzed locally using Apple Vision, Core ML and AVFoundation. When Morning Memories is enabled, a snapshot from the mission may be saved locally with your wake history. You can disable Morning Memories in app settings. This camera processing does not upload images to subscription services.</li>
+            <li>
+<strong>Face ID / Biometric Data:</strong> Used solely to authenticate Screen Time permission changes. Biometric data is handled entirely by Apple's LocalAuthentication framework and is never accessible to Uply.</li>
+            <li>
+<strong>Health Data:</strong> If you grant HealthKit access, Uply reads sleep analysis data to display wake-up latency insights. This data stays on your device and within Apple's encrypted HealthKit container.</li>
+            <li>
+<strong>Alarm Schedules &amp; Wake History:</strong> Your alarms, streaks, mission results, and achievement data are stored locally using Apple SwiftData. This data is never transmitted off your device.</li>
         </ul>
 
         <h3>2.2 Information Collected by Third-Party Services</h3>
         <p>Uply integrates the following third-party services that may collect limited data:</p>
 
         <div class="info-card">
-            <p><strong>Google AdMob (Free Tier Only)</strong></p>
-            <p style="margin-bottom:0">If you use the free version of Uply, Google AdMob displays advertisements. AdMob may collect device identifiers, IP address, and ad interaction data in accordance with <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>. Premium subscribers do not see ads, and AdMob is not loaded for premium users.</p>
+            <p>
+<strong>Apple and RevenueCat (Subscriptions)</strong>
+</p>
+            <p>Apple handles billing through the App Store. Uply uses RevenueCat to validate purchase history, manage entitlements and restore subscription access. RevenueCat processes purchase history and an app user identifier for subscription functionality and analytics. Payment card details are handled by Apple, not Uply.</p>
+            <p>
+<a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a> · <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>
+</p>
         </div>
-
         <div class="info-card">
-            <p><strong>Apple StoreKit (Subscriptions)</strong></p>
-            <p style="margin-bottom:0">Subscription purchases are processed entirely by Apple through StoreKit 2. Uply does not collect, process, or store any payment information such as credit card numbers or billing addresses. All transaction management is handled by Apple in accordance with <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's Privacy Policy</a>.</p>
-        </div>
+<p>
+<strong>Support correspondence</strong>
+</p>
+<p>If you contact support, the information you choose to send (such as your email address, message, device details or screenshots) is used to answer your request. Do not send passwords or payment card information.</p>
+</div>
 
         <h2>3. Device Permissions</h2>
         <p>Uply requests the following permissions. Each is optional and the App will explain why it needs access before requesting it:</p>
@@ -385,7 +94,7 @@
         <div class="permission-grid">
             <div class="perm-item">
                 <div class="perm-name">📷 Camera</div>
-                <div class="perm-why">Required for Wash to Wake (wet-face verification) and Pushup missions (body-pose tracking). The camera feed is processed in real-time and never recorded or stored.</div>
+                <div class="perm-why">Required for Wash to Wake (wet-face verification) and Pushup missions (body-pose tracking). Camera analysis is local. With Morning Memories enabled, a mission snapshot may be saved locally.</div>
             </div>
             <div class="perm-item">
                 <div class="perm-name">🔔 Notifications</div>
@@ -412,29 +121,27 @@
         <h2>4. Data Storage &amp; Security</h2>
         <p>All user data (alarms, wake history, streaks, achievements, settings) is stored locally on your device using Apple SwiftData and UserDefaults. Data is protected by your device's hardware encryption and passcode.</p>
         <p>Uply uses App Groups (<code>group.com.uply.shared</code>) to share alarm data between the main app and the home screen widget. This data stays on your device.</p>
-        <p>We do not operate backend servers, databases, or cloud storage for user data.</p>
+        <p>Your local app history is separate from purchase history processed by Apple and RevenueCat. Support correspondence is handled through the support contact channels.</p>
 
         <h2>5. Data Sharing &amp; Transfers</h2>
         <p>We do <strong>not</strong> sell, trade, rent, or share your personal information with third parties for marketing purposes.</p>
-        <p>The only third-party data collection occurs through Google AdMob in the free tier, as described in Section 2.2. This can be avoided by upgrading to Uply Premium.</p>
+        <p>Apple and RevenueCat process subscription information as described in Section 2.2. Face-wash and body-pose camera analysis remain local to your device.</p>
 
         <h2>6. Data Retention &amp; Deletion</h2>
-        <p>Since all data is stored locally on your device:</p>
+        <p>For data stored locally on your device:</p>
         <ul>
-            <li><strong>Deleting the App</strong> permanently removes all Uply data from your device, including alarms, wake history, streaks, and achievements.</li>
-            <li><strong>Within the App</strong>, you can delete your local profile and all associated data from Settings → Account → Delete Account.</li>
-            <li>There is no cloud backup to delete — your data exists only on your device.</li>
+            <li>
+<strong>Deleting the App</strong> permanently removes all Uply data from your device, including alarms, wake history, streaks, and achievements.</li>
+            <li>
+<strong>Within the App</strong>, you can delete your local profile and all associated data from Settings → Account → Delete Account.</li>
+            <li>Deleting the app does not cancel an Apple subscription or automatically delete purchase records held by Apple or RevenueCat. For subscription-data or support-data questions, contact us.</li>
         </ul>
 
         <h2>7. Children's Privacy</h2>
         <p>Uply is not directed at children under the age of 13. We do not knowingly collect personal information from children. The App uses the device camera for mission verification, which requires parental awareness. If you are a parent or guardian and believe your child has used the App inappropriately, please contact us.</p>
 
-        <h2>8. Advertising &amp; Tracking</h2>
-        <p>The free version of Uply displays ads through Google AdMob. AdMob may use Apple's App Tracking Transparency (ATT) framework to request permission to track your activity across other apps and websites.</p>
-        <ul>
-            <li>You can decline this tracking when prompted, or change your preference in iOS Settings → Privacy &amp; Security → Tracking.</li>
-            <li>Uply Premium subscribers are never shown ads and the AdMob SDK is not initialized for premium users.</li>
-        </ul>
+        <h2>8. Advertising &amp; Website</h2>
+        <p>The current subscription app does not include an advertising SDK. This website does not load third-party analytics scripts or advertising trackers. GitHub Pages hosts the website and may process technical request information under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 
         <h2>9. Your Rights</h2>
         <p>Depending on your jurisdiction, you may have rights under applicable data protection laws (e.g., GDPR, CCPA) including the right to:</p>
@@ -444,7 +151,7 @@
             <li>Opt out of tracking and targeted advertising</li>
             <li>Withdraw consent for data processing</li>
         </ul>
-        <p>Since Uply processes all data on-device and does not maintain user accounts on our servers, you can exercise these rights by deleting the App or adjusting your device's privacy settings.</p>
+        <p>You can manage camera and HealthKit permissions in iPhone Settings and disable Morning Memories in Uply. For requests concerning subscription information or support correspondence, contact us using the details below.</p>
 
         <h2>10. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Changes will be reflected on this page with an updated "Last Updated" date. Continued use of the App after changes constitutes acceptance of the revised policy.</p>
@@ -452,24 +159,36 @@
         <h2>11. Contact Us</h2>
         <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
         <div class="info-card">
-            <p><strong>Email:</strong> <a href="mailto:rehman.ishaq1177@gmail.com">rehman.ishaq1177@gmail.com</a></p>
-            <p><strong>Support Line (Text Only):</strong> <a href="sms:+14693569375">+1 (469) 356-9375</a></p>
-            <p style="margin-bottom:0"><strong>Developer:</strong> Abdul Rehman</p>
+            <p>
+<strong>Email:</strong> <a href="mailto:rehman.ishaq1177@gmail.com">rehman.ishaq1177@gmail.com</a>
+</p>
+            <p>
+<strong>Support Line (Text Only):</strong> <a href="sms:+14693569375">+1 (469) 356-9375</a>
+</p>
+            <p style="margin-bottom:0">
+<strong>Developer:</strong> Abdul Rehman</p>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-logo">
-            <img src="assets/app-icon.png" alt="Uply Logo">
-            <span style="font-weight: 800; font-size: 18px; color: #FFF;">Uply</span>
-        </div>
-        <p>&copy; 2026 Uply App. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-        </div>
-    </footer>
-
+</article>
+</main>
+<footer class="footer">
+<div>
+<a class="brand" href="index.html">uply</a>
+<p>A little water. A different morning.</p>
+<small>© 2026 Uply · Developed by Abdul Rehman Ishaq</small>
+</div>
+<nav aria-label="Footer">
+<a href="wash-to-wake.html">Wash to Wake</a>
+<a href="pushup-alarm.html">Pushups</a>
+<a href="object-hunt-alarm.html">Object Hunt</a>
+<a href="bedtime-app-blocker.html">Bedtime blocking</a>
+<a href="stop-snoozing.html">Snoozing guide</a>
+<a href="about.html">About &amp; press</a>
+<a href="support.html">Support</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+</footer>
 </body>
 </html>

@@ -1,1115 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uply: Wash to Wake — Premium iOS Alarm Routine App</title>
-    <meta name="description" content="Uply is a premium, offline-first alarm routine app for iOS. Disable your alarm by washing your face. Real-time moisture scan ensures you get up. Complete on-device privacy.">
-    
-    <!-- Google Fonts: Outfit for modern UI, Playfair Display for luxury serif accents -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
-
-    <style>
-        /* CSS Variables & Styling Tokens */
-        :root {
-            --bg-color: #0A0813;
-            --surface-color: rgba(255, 255, 255, 0.03);
-            --surface-border: rgba(255, 255, 255, 0.07);
-            --primary-accent: #D7A6FF; /* Dreamy Lavender */
-            --secondary-accent: #FEAD08; /* Sun Gold */
-            --success-color: #4ECDC4;
-            --text-color: #FFFFFF;
-            --muted-text: rgba(255, 255, 255, 0.6);
-            --font-sans: 'Outfit', sans-serif;
-            --font-serif: 'Playfair Display', serif;
-            --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
-            --glow-lavender: 0 0 30px rgba(215, 166, 255, 0.2);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Ambient Glow Circles */
-        .glow-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(140px);
-            opacity: 0.15;
-            mix-blend-mode: screen;
-            animation: float 25s infinite alternate ease-in-out;
-        }
-
-        .blob-lavender {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--primary-accent) 0%, rgba(215, 166, 255, 0) 70%);
-            top: -200px;
-            left: -200px;
-        }
-
-        .blob-gold {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--secondary-accent) 0%, rgba(254, 173, 8, 0) 70%);
-            bottom: -150px;
-            right: -150px;
-            animation-delay: -7s;
-        }
-
-        .blob-blue {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, #3F51B5 0%, rgba(63, 81, 181, 0) 70%);
-            top: 35%;
-            right: -250px;
-            opacity: 0.1;
-            animation-delay: -14s;
-        }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 80px) scale(1.15); }
-        }
-
-        /* Header Navigation */
-        header {
-            width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            z-index: 100;
-            background: rgba(10, 8, 19, 0.75);
-            backdrop-filter: blur(25px);
-            border-bottom: 1px solid var(--surface-border);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            object-fit: cover;
-            box-shadow: 0 4px 15px rgba(215, 166, 255, 0.3);
-        }
-
-        .logo-text {
-            font-weight: 800;
-            font-size: 24px;
-            letter-spacing: -0.5px;
-            color: var(--text-color);
-            background: linear-gradient(135deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--muted-text);
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--primary-accent);
-        }
-
-        .cta-nav {
-            background: var(--surface-color);
-            padding: 10px 22px;
-            border-radius: 20px;
-            border: 1px solid var(--surface-border);
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .cta-nav:hover {
-            background: var(--primary-accent);
-            color: var(--bg-color);
-            border-color: var(--primary-accent);
-            box-shadow: var(--glow-lavender);
-        }
-
-        /* Page Layout & Container */
-        main {
-            padding-top: 120px;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-left: 24px;
-            padding-right: 24px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        /* Hero Section */
-        .hero {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .hero-info {
-            max-width: 620px;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            background: rgba(215, 166, 255, 0.1);
-            color: var(--primary-accent);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            border-radius: 12px;
-            text-transform: uppercase;
-            border: 1px solid rgba(215, 166, 255, 0.2);
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            font-size: 58px;
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -1.5px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 19px;
-            color: var(--muted-text);
-            margin-bottom: 40px;
-            line-height: 1.6;
-        }
-
-        .store-badge-group {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .app-store-btn {
-            display: inline-block;
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
-
-        .app-store-btn:hover {
-            transform: translateY(-3px);
-            filter: drop-shadow(0 8px 20px rgba(215, 166, 255, 0.25));
-        }
-
-        .app-store-btn img {
-            height: 48px;
-            display: block;
-        }
-
-        /* Mockup iPhone 16 Pro Frame */
-        .phone-mockup-wrapper {
-            display: flex;
-            justify-content: center;
-            position: relative;
-        }
-
-        .iphone-16 {
-            width: 310px;
-            height: 630px;
-            background: #000000;
-            border-radius: 46px;
-            padding: 10px;
-            border: 5px solid #232227; /* Dark Titanium border */
-            box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.8), 
-                0 0 30px rgba(215, 166, 255, 0.08),
-                inset 0 0 4px rgba(255, 255, 255, 0.2);
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Island Cutout */
-        .iphone-island {
-            width: 90px;
-            height: 26px;
-            background: #000000;
-            border-radius: 13px;
-            position: absolute;
-            top: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-        }
-
-        .iphone-screen {
-            width: 100%;
-            height: 100%;
-            border-radius: 38px;
-            overflow: hidden;
-            position: relative;
-            background: #07050B;
-            border: 1px solid rgba(255, 255, 255, 0.02);
-        }
-
-        .iphone-screen img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: opacity 0.4s ease;
-        }
-
-        /* Ambient Glow behind Mockup */
-        .mockup-glow {
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            background: radial-gradient(circle, rgba(215, 166, 255, 0.25) 0%, rgba(215, 166, 255, 0) 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            filter: blur(30px);
-            pointer-events: none;
-        }
-
-        /* Section Title Styling */
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
-        }
-
-        .section-header h2 {
-            font-size: 42px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 16px;
-            line-height: 1.2;
-        }
-
-        .section-header h2 span {
-            background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .section-header p {
-            font-size: 17px;
-            color: var(--muted-text);
-        }
-
-        /* Tab-Slider Feature Walkthrough */
-        .showcase-container {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 80px;
-            align-items: center;
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 40px;
-            padding: 60px 48px;
-            backdrop-filter: blur(10px);
-        }
-
-        .tab-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .tab-item {
-            background: transparent;
-            border: 1px solid transparent;
-            padding: 24px;
-            border-radius: 20px;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .tab-item:hover {
-            background: rgba(255, 255, 255, 0.02);
-            border-color: rgba(255, 255, 255, 0.05);
-        }
-
-        .tab-item.active {
-            background: rgba(215, 166, 255, 0.04);
-            border-color: rgba(215, 166, 255, 0.15);
-            box-shadow: inset 0 0 12px rgba(215, 166, 255, 0.03);
-        }
-
-        .tab-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-accent);
-            background: rgba(215, 166, 255, 0.08);
-            border: 1px solid rgba(215, 166, 255, 0.15);
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
-
-        .tab-item.active .tab-icon {
-            color: var(--bg-color);
-            background: var(--primary-accent);
-            box-shadow: 0 4px 15px rgba(215, 166, 255, 0.4);
-        }
-
-        .tab-content h3 {
-            font-size: 19px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-color);
-        }
-
-        .tab-content p {
-            font-size: 14px;
-            color: var(--muted-text);
-            line-height: 1.5;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-        }
-
-        .feature-card {
-            background: var(--surface-color);
-            border: 1px solid var(--surface-border);
-            border-radius: 28px;
-            padding: 36px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(215, 166, 255, 0.25);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-        }
-
-        .feature-card .icon-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--surface-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            color: var(--primary-accent);
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover .icon-box {
-            color: var(--bg-color);
-            background: var(--primary-accent);
-            border-color: var(--primary-accent);
-            box-shadow: 0 5px 15px rgba(215, 166, 255, 0.3);
-        }
-
-        .feature-card h3 {
-            font-size: 21px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            font-size: 15px;
-            color: var(--muted-text);
-            line-height: 1.6;
-        }
-
-        /* Interactive Simulator Section */
-        .sim-wrapper {
-            background: linear-gradient(135deg, rgba(215, 166, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
-            border: 1px solid var(--surface-border);
-            border-radius: 40px;
-            padding: 60px 48px;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .sim-info h2 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 16px;
-        }
-
-        .sim-info p {
-            font-size: 16px;
-            color: var(--muted-text);
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        /* Mini Simulator Phone UI */
-        .sim-phone {
-            width: 280px;
-            height: 570px;
-            background: #000000;
-            border-radius: 42px;
-            padding: 8px;
-            border: 4px solid #232227;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .sim-screen {
-            width: 100%;
-            height: 100%;
-            border-radius: 34px;
-            overflow: hidden;
-            background: #0E0B16;
-            padding: 24px 16px;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid rgba(255,255,255,0.02);
-            position: relative;
-        }
-
-        .sim-progress-bar {
-            width: 100%;
-            height: 4px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 2px;
-            margin-top: 14px;
-            margin-bottom: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .sim-progress-fill {
-            height: 100%;
-            background: var(--primary-accent);
-            width: 20%;
-            transition: width 0.4s ease;
-        }
-
-        .sim-body {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .sim-title {
-            font-size: 18px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 6px;
-            letter-spacing: -0.3px;
-        }
-
-        .sim-text {
-            font-size: 12px;
-            color: var(--muted-text);
-            text-align: center;
-            line-height: 1.5;
-            margin-bottom: 16px;
-        }
-
-        .sim-graphic {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .sim-btn {
-            width: 100%;
-            padding: 14px;
-            background: var(--primary-accent);
-            border: none;
-            border-radius: 20px;
-            color: var(--bg-color);
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(215, 166, 255, 0.25);
-        }
-
-        .sim-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(215, 166, 255, 0.4);
-        }
-
-        .sim-option-card {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--surface-border);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .sim-option-card.active {
-            border-color: var(--primary-accent);
-            background: rgba(215, 166, 255, 0.04);
-        }
-
-        .sim-option-dot {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 2px solid var(--muted-text);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .sim-option-card.active .sim-option-dot {
-            border-color: var(--primary-accent);
-        }
-
-        .sim-option-card.active .sim-option-dot::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--primary-accent);
-        }
-
-        /* Footer */
-        footer {
-            width: 100%;
-            padding: 60px 8% 40px;
-            background: #06050B;
-            border-top: 1px solid var(--surface-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--muted-text);
-            font-size: 14px;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-logo img {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-        }
-
-        .footer-links a {
-            color: var(--muted-text);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-accent);
-        }
-
-        /* Responsive Breakpoints */
-        @media (max-width: 1024px) {
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 40px;
-            }
-            .hero-info {
-                max-width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-            .showcase-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            .sim-wrapper {
-                grid-template-columns: 1fr;
-                gap: 40px;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 16px 24px;
-            }
-            nav {
-                display: none;
-            }
-            .hero h1 {
-                font-size: 40px;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-            footer {
-                flex-direction: column;
-                gap: 20px;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uply — Wash to Wake Alarm App for iPhone</title>
+<meta name="description" content="Meet Uply, the iPhone alarm app with a face-wash mission, camera-based pushups, Object Hunt and bedtime app blocking. Explore how it works and subscription details.">
+<link rel="canonical" href="https://abdulrehman4438.github.io/uply-legal/">
+<meta name="theme-color" content="#1c1a19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uply — Wash to Wake Alarm App for iPhone">
+<meta property="og:description" content="Meet Uply, the iPhone alarm app with a face-wash mission, camera-based pushups, Object Hunt and bedtime app blocking. Explore how it works and subscription details.">
+<meta property="og:url" content="https://abdulrehman4438.github.io/uply-legal/">
+<meta property="og:image" content="https://abdulrehman4438.github.io/uply-legal/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uply Wash to Wake alarm app for iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.jpg">
+<link rel="apple-touch-icon" href="assets/icon.jpg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://abdulrehman4438.github.io/uply-legal/#publisher", "name": "Uply", "url": "https://abdulrehman4438.github.io/uply-legal/", "logo": "https://abdulrehman4438.github.io/uply-legal/assets/icon.jpg"}, {"@type": "WebPage", "@id": "https://abdulrehman4438.github.io/uply-legal/#page", "url": "https://abdulrehman4438.github.io/uply-legal/", "name": "Uply \u2014 Wash to Wake Alarm App for iPhone", "description": "Meet Uply, the iPhone alarm app with a face-wash mission, camera-based pushups, Object Hunt and bedtime app blocking. Explore how it works and subscription details.", "inLanguage": "en", "publisher": {"@id": "https://abdulrehman4438.github.io/uply-legal/#publisher"}}, {"@type": "SoftwareApplication", "@id": "https://abdulrehman4438.github.io/uply-legal/#app", "name": "Uply: Wash to Wake Alarm", "operatingSystem": "iOS", "applicationCategory": "HealthApplication", "url": "https://abdulrehman4438.github.io/uply-legal/", "downloadUrl": "https://apps.apple.com/app/id6783997365", "description": "An iPhone alarm app with Wash to Wake, Pushups and Object Hunt missions. An active subscription is required.", "author": {"@type": "Person", "name": "Abdul Rehman Ishaq"}}]}</script>
+<script src="site.js" defer>
+</script>
 </head>
 <body>
-
-    <!-- Ambient Glow Blobs -->
-    <div class="glow-bg">
-        <div class="blob blob-lavender"></div>
-        <div class="blob blob-gold"></div>
-        <div class="blob blob-blue"></div>
-    </div>
-
-    <!-- Navigation Header -->
-    <header>
-        <a href="index.html" class="logo-container">
-            <img src="assets/app-icon.png" alt="Uply App Icon" class="logo-icon">
-            <span class="logo-text">Uply</span>
-        </a>
-        <nav>
-            <a href="#features">Features</a>
-            <a href="#support">Support</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-            <a href="https://apps.apple.com/app/id6783997365" class="cta-nav">Download</a>
-        </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main>
-        
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-info">
-                <div class="hero-badge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    Wash to Wake
-                </div>
-                <h1>The alarm that doesn't stop until you <span>wash your face</span></h1>
-                <p>Uply is a premium, offline-first iOS alarm app designed to get deep sleepers out of bed by requiring a physical wet-face check with real-time moisture verification.</p>
-                <div class="store-badge-group">
-                    <a href="https://apps.apple.com/app/id6783997365" class="app-store-btn">
-                        <!-- Custom designed App Store SVG Badge for premium fidelity -->
-                        <svg width="150" height="48" viewBox="0 0 135 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="135" height="40" rx="8" fill="black" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
-                            <path d="M20.25 15.6C20.25 12.65 22.48 11.23 22.56 11.19C21.28 9.17 19.3 8.87 18.63 8.84C16.99 8.66 15.34 9.89 14.51 9.89C13.68 9.89 12.33 8.87 10.95 8.9C9.17 8.93 7.51 10.01 6.59 11.75C4.74 15.28 6.11 20.5 7.91 23.3C8.8 24.67 9.82 26.19 11.18 26.14C12.51 26.08 13.01 25.24 14.53 25.24C16.03 25.24 16.51 26.14 17.89 26.11C19.3 26.08 20.2 24.71 21.07 23.3C22.08 21.72 22.49 20.19 22.51 20.11C22.47 20.09 20.27 19.18 20.25 15.6Z" fill="white"/>
-                            <path d="M17.65 6.64C18.39 5.67 18.89 4.33 18.75 3C17.69 3.05 16.36 3.77 15.6 4.74C14.94 5.56 14.37 6.93 14.55 8.24C15.73 8.34 16.94 7.6 17.65 6.64Z" fill="white"/>
-                            <text xml:space="preserve" style="white-space: pre" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica" font-size="6" font-weight="600" letter-spacing="0px" fill="white"><tspan x="36" y="14">Download on the</tspan></text>
-                            <text xml:space="preserve" style="white-space: pre" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica" font-size="14" font-weight="700" letter-spacing="-0.3px" fill="white"><tspan x="36" y="29">App Store</tspan></text>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="phone-mockup-wrapper">
-                <div class="iphone-16">
-                    <div class="iphone-island"></div>
-                    <div class="iphone-screen">
-                        <img src="assets/screenshot-home.png" alt="Uply Active Alarm Screen" id="hero-screen-img">
-                    </div>
-                </div>
-                <div class="mockup-glow"></div>
-            </div>
-        </section>
-
-        <!-- Product Showcase Section (Tab-Slider) -->
-        <section id="features">
-            <div class="section-header">
-                <h2>A beautiful app built to <span>wake you up</span></h2>
-                <p>Uply replaces gentle, easy-to-ignore alarms with interactive physical checks to guarantee you get out of bed.</p>
-            </div>
-
-            <div class="showcase-container">
-                <div class="tab-menu">
-                    
-                    <div class="tab-item active" onclick="switchTab(0, 'assets/screenshot-home.png')">
-                        <div class="tab-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-                        </div>
-                        <div class="tab-content">
-                            <h3>Alarms Dashboard</h3>
-                            <p>Schedule customizable alarms, adjust wake rules, and configure smart retry limits.</p>
-                        </div>
-                    </div>
-
-                    <div class="tab-item" onclick="switchTab(1, 'assets/screenshot-mission-wash.png')">
-                        <div class="tab-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </div>
-                        <div class="tab-content">
-                            <h3>Wash to Wake Mission</h3>
-                            <p>Our hero routine. Wash your face and show your wet skin to the camera to silence the alarm.</p>
-                        </div>
-                    </div>
-
-                    <div class="tab-item" onclick="switchTab(2, 'assets/screenshot-insights.png')">
-                        <div class="tab-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-                        </div>
-                        <div class="tab-content">
-                            <h3>Streaks & Sleep Insights</h3>
-                            <p>Track your wake-up latency, monitor streaks, and earn achievements as you build better routines.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="phone-mockup-wrapper">
-                    <div class="iphone-16">
-                        <div class="iphone-island"></div>
-                        <div class="iphone-screen">
-                            <img src="assets/screenshot-home.png" alt="Uply App Walkthrough" id="showcase-screen-img">
-                        </div>
-                    </div>
-                    <div class="mockup-glow"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features Grid -->
-        <section>
-            <div class="features-grid">
-                
-                <div class="feature-card">
-                    <div class="icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    </div>
-                    <h3>Smart Wet-Face Scan</h3>
-                    <p>Uply uses advanced on-device computer vision models to evaluate face wetness. Just wash your face, present it to the camera, and the alarm dismisses instantly.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </div>
-                    <h3>Anti-Snooze Shield</h3>
-                    <p>Uply can optionally restrict access to distracting apps and prevent app deletion during an active alarm, ensuring you get out of bed.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    </div>
-                    <h3>100% On-Device Privacy</h3>
-                    <p>Your privacy is absolute. All video frames, pose coordinates, and scanning calculations happen locally in temporary memory. No images or media ever leave your device.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                    </div>
-                    <h3>iOS Native Optimization</h3>
-                    <p>Designed natively for iOS using SwiftUI and SwiftData. Includes local notifications that work offline and Lock Screen widgets for quick access to your routine.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Interactive Simulator -->
-        <section>
-            <div class="sim-wrapper">
-                <div class="sim-info">
-                    <div class="hero-badge" style="color: var(--secondary-accent); background: rgba(254, 173, 8, 0.08); border-color: rgba(254, 173, 8, 0.15)">Interactive Demo</div>
-                    <h2>Experience Onboarding</h2>
-                    <p>Test out Uply's simple, 5-step onboarding flow. See how we educate users, request permissions, and set up the very first morning mission.</p>
-                    <div style="font-size: 14px; color: var(--muted-text); display: flex; align-items: center; gap: 8px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-                        Takes less than 30 seconds to complete
-                    </div>
-                </div>
-
-                <div class="sim-phone">
-                    <div class="iphone-island"></div>
-                    <div class="sim-screen">
-                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; opacity: 0.8; margin-bottom: 4px;">
-                            <span>07:30</span>
-                            <div style="display: flex; gap: 4px;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
-                            </div>
-                        </div>
-
-                        <div class="sim-progress-bar">
-                            <div class="sim-progress-fill" id="sim-progress-fill"></div>
-                        </div>
-
-                        <div id="sim-content" class="sim-body">
-                            <!-- JS Inject -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Support Section -->
-        <section id="support" class="support-section" style="padding: 80px 20px; background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
-            <div class="support-container" style="max-width: 800px; margin: 0 auto; text-align: center; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--surface-border); padding: 50px 30px; border-radius: 24px; box-shadow: var(--shadow-premium); backdrop-filter: blur(20px);">
-                <div class="hero-badge" style="color: var(--primary-accent); background: rgba(215, 166, 255, 0.08); border: 1px solid rgba(215, 166, 255, 0.15); display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
-                    Help & Support
-                </div>
-                <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 16px; font-family: var(--font-sans); color: #fff;">Need Assistance?</h2>
-                <p style="color: var(--muted-text); font-size: 16px; max-width: 600px; margin: 0 auto 36px auto;">Have questions about Uply, face wash verification, setting up your pushup challenges, or managing your subscription? Our support team is here to help you get the most out of your mornings.</p>
-                
-                <div class="support-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px;">
-                    <div class="support-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--surface-border); padding: 30px 20px; border-radius: 16px;">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff;">Email Us</h4>
-                        <a href="mailto:rehman.ishaq1177@gmail.com" style="color: var(--primary-accent); font-weight: 600; text-decoration: none; font-size: 16px;">rehman.ishaq1177@gmail.com</a>
-                        <p style="color: var(--muted-text); font-size: 13px; margin-top: 10px;">Response within 24 hours</p>
-                    </div>
-                    
-                    <div class="support-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--surface-border); padding: 30px 20px; border-radius: 16px;">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #fff;">Text Support</h4>
-                        <a href="sms:+14693569375" style="color: var(--secondary-accent); font-weight: 600; text-decoration: none; font-size: 16px;">+1 (469) 356-9375</a>
-                        <p style="color: var(--muted-text); font-size: 13px; margin-top: 10px;">Text-only helpline</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-logo">
-            <img src="assets/app-icon.png" alt="Uply Logo">
-            <span style="font-weight: 800; font-size: 18px; color: #FFF;">Uply</span>
-        </div>
-        <p>&copy; 2026 Uply App. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="#support">Support</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
-        </div>
-    </footer>
-
-    <!-- Interactive JS Functionality -->
-    <script>
-        // Switch Showcase Screenshot with smooth fade
-        function switchTab(index, imagePath) {
-            const tabs = document.querySelectorAll('.tab-item');
-            tabs.forEach(t => t.classList.remove('active'));
-            tabs[index].classList.add('active');
-
-            const screenImg = document.getElementById('showcase-screen-img');
-            screenImg.style.opacity = 0;
-            
-            setTimeout(() => {
-                screenImg.src = imagePath;
-                screenImg.style.opacity = 1;
-            }, 250);
-        }
-
-        // Onboarding Simulator State Machine
-        const simulatorSteps = [
-            {
-                title: "Welcome to Uply",
-                text: "Your wake-up routine is about to get a major upgrade.",
-                progress: 20,
-                btnText: "Let's Begin",
-                render: () => `
-                    <img src="assets/app-icon.png" style="width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 8px 25px rgba(215, 166, 255, 0.3);" alt="Icon">
-                    <div style="font-size: 20px; font-weight: 800; margin-top: 10px;">Wash to Wake</div>
-                `
-            },
-            {
-                title: "Why Alarms Fail",
-                text: "Snoozing is too easy when your mind is half-asleep.",
-                progress: 40,
-                btnText: "Too True",
-                render: () => `
-                    <div style="position: relative; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;">
-                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" style="filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.25));"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>
-                        <div style="position: absolute; font-size: 36px; right: -4px; bottom: 4px;">😴</div>
-                    </div>
-                `
-            },
-            {
-                title: "How Uply Works",
-                text: "Your alarm will not turn off until you wash your face.",
-                progress: 60,
-                btnText: "Got It",
-                render: () => `
-                    <div class="sim-option-card active">
-                        <div class="sim-option-dot"></div>
-                        <div style="text-align: left;">
-                            <div style="font-size: 13px; font-weight: 700;">Face Moisture Check</div>
-                            <div style="font-size: 11px; color: var(--muted-text);">Camera evaluates wet skin cues.</div>
-                        </div>
-                    </div>
-                    <div class="sim-option-card" style="margin-top: 10px;">
-                        <div class="sim-option-dot"></div>
-                        <div style="text-align: left;">
-                            <div style="font-size: 13px; font-weight: 700;">Anti-Snooze Shield</div>
-                            <div style="font-size: 11px; color: var(--muted-text);">Locks distracting apps until done.</div>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                title: "On-Device Privacy",
-                text: "Uply requires camera access for the moisture scan.",
-                progress: 80,
-                btnText: "Allow Camera",
-                render: () => `
-                    <div style="width: 72px; height: 72px; border-radius: 50%; background: rgba(78, 205, 196, 0.1); border: 2px dashed var(--success-color); display: flex; align-items: center; justify-content: center;">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success-color)" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    </div>
-                    <div style="font-size: 11px; color: var(--success-color); font-weight: 600; text-transform: uppercase; text-align: center; margin-top: 8px;">100% offline, local-only scan</div>
-                `
-            },
-            {
-                title: "Create First Alarm",
-                text: "Select a wake-up time to finish onboarding.",
-                progress: 100,
-                btnText: "Finish Setup",
-                render: () => `
-                    <div style="display: flex; gap: 8px; justify-content: center; align-items: center; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 16px; border: 1px solid var(--surface-border);">
-                        <span style="font-size: 24px; font-weight: 800;">07</span>
-                        <span style="font-size: 20px; opacity: 0.5;">:</span>
-                        <span style="font-size: 24px; font-weight: 800;">30</span>
-                        <span style="font-size: 16px; font-weight: 600; color: var(--primary-accent); margin-left: 4px;">AM</span>
-                    </div>
-                    <div class="sim-option-card active" style="margin-top: 14px;">
-                        <div class="sim-option-dot"></div>
-                        <div style="text-align: left;">
-                            <div style="font-size: 13px; font-weight: 700;">Wash to Wake Alarm</div>
-                        </div>
-                    </div>
-                `
-            }
-        ];
-
-        let currentStep = 0;
-
-        function renderSimulator() {
-            const step = simulatorSteps[currentStep];
-            const progressFill = document.getElementById('sim-progress-fill');
-            const content = document.getElementById('sim-content');
-
-            progressFill.style.width = step.progress + '%';
-
-            content.innerHTML = `
-                <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 10px 0;">
-                    <h3 class="sim-title">${step.title}</h3>
-                    <p class="sim-text">${step.text}</p>
-                    <div class="sim-graphic">${step.render()}</div>
-                </div>
-                <button class="sim-btn" onclick="nextStep()">${step.btnText}</button>
-            `;
-        }
-
-        function nextStep() {
-            if (currentStep < simulatorSteps.length - 1) {
-                currentStep++;
-                renderSimulator();
-            } else {
-                // Completed State
-                const content = document.getElementById('sim-content');
-                const progressFill = document.getElementById('sim-progress-fill');
-                progressFill.style.width = '100%';
-
-                content.innerHTML = `
-                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; text-align: center;">
-                        <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(78, 205, 196, 0.12); display: flex; align-items: center; justify-content: center; color: var(--success-color);">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </div>
-                        <h3 class="sim-title">All Set!</h3>
-                        <p class="sim-text">Your first Wash to Wake alarm is scheduled for 07:30 AM.</p>
-                    </div>
-                    <button class="sim-btn" onclick="resetSimulator()" style="background: rgba(255,255,255,0.06); color: #FFF; border: 1px solid var(--surface-border);">Restart Demo</button>
-                `;
-            }
-        }
-
-        function resetSimulator() {
-            currentStep = 0;
-            renderSimulator();
-        }
-
-        // Initialize Simulator
-        document.addEventListener('DOMContentLoaded', () => {
-            renderSimulator();
-        });
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<a class="brand" href="index.html" aria-label="Uply home">
+<img src="assets/icon.jpg" width="36" height="36" alt="">uply<span>Wash to Wake</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="wash-to-wake.html">How it works</a>
+<a href="index.html#missions">Missions</a>
+<a href="support.html">Help</a>
+</nav>
+<a class="button" data-download="navigation" href="https://apps.apple.com/app/id6783997365">
+<span aria-hidden="true">↗</span> Get Uply</a>
+</header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-copy">
+<p class="eyebrow">THE WASH TO WAKE ALARM · FOR IPHONE</p>
+<h1>Out of bed.<br>Water on.<br>
+<em>Morning started.</em>
+</h1>
+<p class="lead">Meet Uply. An alarm app that turns washing your face into your first morning mission.</p>
+<div class="actions">
+<a class="button" data-download="hero" href="https://apps.apple.com/app/id6783997365">
+<span aria-hidden="true">↗</span> Download for iPhone</a>
+<a class="text-link" href="#routine">Explore the routine <span aria-hidden="true">↓</span>
+</a>
+</div>
+<p class="fine">Subscription required. A 3-day annual trial is available for eligible users. See the app for local prices and terms.</p>
+</div>
+<figure class="hero-visual">
+<div class="phone">
+<img src="assets/screens/wash.jpg" alt="Uply Wash to Wake mission instructions: wash your face, then present it to the camera" width="508" height="1100" loading="eager" fetchpriority="high">
+</div>
+<figcaption>
+<span class="status-dot">
+</span> Wash to Wake · Actual app screen</figcaption>
+<span class="side-note">YOUR FIRST ACTION OF THE DAY.</span>
+</figure>
+</section>
+<div class="rule-strip">
+<span>Wash to Wake</span>
+<span>Camera-based missions</span>
+<span>Bedtime app blocking</span>
+<span>Built for iPhone</span>
+</div>
+<section id="routine" class="routine wrap">
+<div class="section-heading">
+<p class="eyebrow">FROM PILLOW TO SINK</p>
+<h2>A morning you<br>can <em>step into.</em>
+</h2>
+<p>You choose the time. Uply gives you a physical action to complete when it rings.</p>
+</div>
+<div class="routine-layout">
+<div class="routine-steps" aria-label="Explore app screens">
+<button class="routine-step selected" data-screen="schedule" aria-pressed="true">
+<span>01</span>
+<strong>Set your wake-up.</strong>
+<p>Choose a time, repeat days and your Wash to Wake mission.</p>
+</button>
+<button class="routine-step" data-screen="wash" aria-pressed="false">
+<span>02</span>
+<strong>Head to the sink.</strong>
+<p>Wash your face, then open the mission and follow the camera instructions.</p>
+</button>
+<button class="routine-step" data-screen="home" aria-pressed="false">
+<span>03</span>
+<strong>Finish the mission.</strong>
+<p>A successful scan completes Wash to Wake. Check your routine on the home screen.</p>
+</button>
+<a class="text-link" href="wash-to-wake.html">Read the Wash to Wake guide ↗</a>
+</div>
+<figure class="routine-preview">
+<div class="phone">
+<img src="assets/screens/schedule.jpg" alt="Uply alarm creation screen with time and mission settings" width="508" height="1100" loading="lazy" >
+</div>
+<figcaption id="screen-caption" aria-live="polite">01 · Alarm setup screen</figcaption>
+</figure>
+</div>
+</section>
+<section class="night">
+<div class="wrap split">
+<div>
+<p class="eyebrow">BEFORE THE FIRST ALARM</p>
+<h2>Your morning<br>starts <em>tonight.</em>
+</h2>
+<p class="lead">Give late-night scrolling a closing time. Set a bedtime window and choose distracting apps to restrict with Screen Time permission.</p>
+<a class="text-link" href="bedtime-app-blocker.html">Explore bedtime blocking ↗</a>
+</div>
+<figure>
+<div class="phone">
+<img src="assets/screens/home.jpg" alt="Uply home screen with bedtime countdown and app blocking controls" width="508" height="1100" loading="lazy" >
+</div>
+<figcaption>Bedtime controls · Actual app screen</figcaption>
+</figure>
+</div>
+</section>
+<section id="missions" class="wrap missions">
+<div class="section-heading">
+<p class="eyebrow">CHOOSE YOUR FIRST MOVE</p>
+<h2>Some mornings,<br>
+<em>movement comes first.</em>
+</h2>
+<p>Wash to Wake is the signature routine. Pushups and Object Hunt offer other ways to begin.</p>
+</div>
+<div class="mission-grid">
+<a class="mission" href="pushup-alarm.html">
+<span class="eyebrow">01 / PUSHUPS</span>
+<h3>A few reps.<br>A fresh start.</h3>
+<p>Choose your target and follow the camera-based pushup mission.</p>
+<span class="text-link">Explore Pushups ↗</span>
+<img src="assets/screens/missions.jpg" alt="Uply mission selection with Pushups repetition controls" width="508" height="1100" loading="lazy">
+</a>
+<a class="mission pale" href="object-hunt-alarm.html">
+<span class="eyebrow">02 / OBJECT HUNT</span>
+<h3>A reason<br>to leave the pillow.</h3>
+<p>Find a household object and follow the scan instructions.</p>
+<span class="text-link">Explore Object Hunt ↗</span>
+<img src="assets/screens/objects.jpg" alt="Uply Object Hunt selection screen with household objects" width="508" height="1100" loading="lazy">
+</a>
+</div>
+</section>
+<section class="wrap details-section">
+<div>
+<p class="eyebrow">THE DETAILS MATTER</p>
+<h2>Know what<br>you’re <em>setting up.</em>
+</h2>
+</div>
+<div class="detail-list">
+<article>
+<h3>Your camera, explained.</h3>
+<p>Wash to Wake analyzes visual wetness cues on your iPhone. Morning Memories can save a mission image locally when enabled. Subscription status is handled with Apple and RevenueCat.</p>
+<a href="privacy.html">Read the privacy policy ↗</a>
+</article>
+<article>
+<h3>A subscription, clearly stated.</h3>
+<p>An active subscription is required to set alarms and use missions. Monthly and annual plans are offered. The annual plan includes a 3-day trial for eligible users; plans renew unless cancelled.</p>
+<a href="support.html#subscriptions">Plans, restore and cancellation ↗</a>
+</article>
+<article>
+<h3>Try your setup before bedtime.</h3>
+<p>Allow the permissions your selected features need. Test an alarm on your own iPhone and confirm its sound and mission flow before relying on it.</p>
+<a href="support.html#setup">Read the setup checklist ↗</a>
+</article>
+</div>
+</section>
+<section class="wrap faq">
+<p class="eyebrow">A FEW GOOD QUESTIONS</p>
+<h2>Before your<br>
+<em>first morning.</em>
+</h2>
+<details>
+<summary>What is Wash to Wake?</summary>
+<p>It is Uply’s face-wash alarm mission. Wash your face and present it to the camera. The app analyzes visual wetness cues and completes the mission after a successful scan.</p>
+</details>
+<details>
+<summary>Can I choose something other than washing my face?</summary>
+<p>Yes. Uply also includes Pushups and Object Hunt. Select the mission when creating or editing your alarm.</p>
+</details>
+<details>
+<summary>Is Uply free to use?</summary>
+<p>Downloading the app is free. Setting alarms and using missions requires an active subscription. Eligible users can try the annual plan with a 3-day trial. Confirm local pricing, eligibility and renewal details in the app before subscribing.</p>
+</details>
+<details>
+<summary>Does Uply have a snooze setting?</summary>
+<p>Yes. Alarm settings include an Allow Snooze option. Configure it when creating or editing an alarm.</p>
+</details>
+<details>
+<summary>What if the face scan does not complete?</summary>
+<p>Check camera permission, use good lighting and keep your face visible. Follow the instructions in the mission. If it still fails, contact support with your iPhone model, iOS version and Uply version.</p>
+</details>
+<a class="text-link" href="support.html">All setup &amp; subscription answers ↗</a>
+</section>
+<section class="closing">
+<div class="wrap">
+<p class="eyebrow">TOMORROW STARTS WITH ONE ACTION</p>
+<h2>A little water.<br>
+<em>A different morning.</em>
+</h2>
+<a class="button" data-download="closing" href="https://apps.apple.com/app/id6783997365">
+<span aria-hidden="true">↗</span> Download for iPhone</a>
+<p class="fine">For iPhone. Subscription required. Trial eligibility and local terms are shown in the app.</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div>
+<a class="brand" href="index.html">uply</a>
+<p>A little water. A different morning.</p>
+<small>© 2026 Uply · Developed by Abdul Rehman Ishaq</small>
+</div>
+<nav aria-label="Footer">
+<a href="wash-to-wake.html">Wash to Wake</a>
+<a href="pushup-alarm.html">Pushups</a>
+<a href="object-hunt-alarm.html">Object Hunt</a>
+<a href="bedtime-app-blocker.html">Bedtime blocking</a>
+<a href="stop-snoozing.html">Snoozing guide</a>
+<a href="about.html">About &amp; press</a>
+<a href="support.html">Support</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+</footer>
 </body>
 </html>
