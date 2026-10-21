@@ -42,12 +42,12 @@
         <div class="legal-header">
             <div class="page-label">Legal</div>
             <h1>Privacy Policy</h1>
-            <div class="effective-date">Effective Date: June 24, 2025 &nbsp;·&nbsp; Last Updated: October 7, 2026</div>
+            <div class="effective-date">Effective Date: June 24, 2025 &nbsp;·&nbsp; Last Updated: October 22, 2026</div>
         </div>
 
         <div class="info-card highlight">
             <div class="badge">🔒 Offline-First</div>
-            <p style="margin-bottom:0">Uply: Wash to Wake is built with an <strong>offline-first architecture</strong>. Face-wash and body-pose analysis run on your device. Alarm history and Morning Memories are stored locally. Apple processes purchases, and RevenueCat processes subscription information to validate and restore access, as described below.</p>
+            <p style="margin-bottom:0">Uply: Wash to Wake is built with an <strong>offline-first architecture</strong>. Face-wash and body-pose analysis run on your device. Alarm history and Morning Memories are stored locally. Apple processes purchases, RevenueCat validates subscription access, and PostHog measures onboarding and subscription-flow usage. GoMarketMe supports affiliate attribution, as described below.</p>
         </div>
 
         <h2>1. Introduction</h2>
@@ -80,6 +80,18 @@
             <p>
 <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a> · <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>
 </p>
+        </div>
+        <div class="info-card">
+            <p><strong>PostHog (Product Analytics)</strong></p>
+            <p>Starting with the analytics-enabled app update, Uply sends explicitly defined events to PostHog to understand where users leave onboarding or the subscription flow and to diagnose errors. Events include app launches, onboarding screen names, permission outcomes, paywall views, available subscription options, trial eligibility, selected plans, purchase attempts, cancellations, numeric error codes and confirmed trial or subscription outcomes.</p>
+            <p>These events use the same pseudonymous app user identifier as RevenueCat so that usage and subscription outcomes can be associated. They include app version, build, operating system and device metadata. The service receives technical network-request information, including IP addresses; geographic enrichment is disabled in the app configuration. The configured PostHog project is hosted in the United States.</p>
+            <p>Uply does not send camera frames, face or body-pose data, HealthKit records, onboarding survey answers, alarm labels or scheduled times, purchase receipts, or redemption-link tokens to PostHog. Session replay, automatic screen/tap capture and automatic exception recording are disabled. Analytics delivery does not control whether an alarm or wake-up mission works.</p>
+            <p><a href="https://posthog.com/privacy">PostHog Privacy Policy</a></p>
+        </div>
+        <div class="info-card">
+            <p><strong>GoMarketMe (Affiliate Attribution)</strong></p>
+            <p>Uply uses GoMarketMe to attribute affiliate-driven app installs and subscription activity. The SDK may process device or app identifiers, technical device/network information and affiliate campaign information for attribution. It does not receive Uply's camera frames or HealthKit records. This is separate from showing advertisements inside the app.</p>
+            <p><a href="https://gomarketme.co/privacy/">GoMarketMe Privacy Policy</a></p>
         </div>
         <div class="info-card">
 <p>
@@ -119,13 +131,13 @@
         </div>
 
         <h2>4. Data Storage &amp; Security</h2>
-        <p>All user data (alarms, wake history, streaks, achievements, settings) is stored locally on your device using Apple SwiftData and UserDefaults. Data is protected by your device's hardware encryption and passcode.</p>
+        <p>Local app data (alarms, wake history, streaks, achievements, settings) is stored locally on your device using Apple SwiftData and UserDefaults. Data is protected by your device's hardware encryption and passcode.</p>
         <p>Uply uses App Groups (<code>group.com.uply.shared</code>) to share alarm data between the main app and the home screen widget. This data stays on your device.</p>
-        <p>Your local app history is separate from purchase history processed by Apple and RevenueCat. Support correspondence is handled through the support contact channels.</p>
+        <p>Your local app history is separate from subscription, analytics and attribution records processed by the providers in Section 2.2. Support correspondence is handled through the support contact channels.</p>
 
         <h2>5. Data Sharing &amp; Transfers</h2>
-        <p>We do <strong>not</strong> sell, trade, rent, or share your personal information with third parties for marketing purposes.</p>
-        <p>Apple and RevenueCat process subscription information as described in Section 2.2. Face-wash and body-pose camera analysis remain local to your device.</p>
+        <p>We use the providers listed in Section 2.2 for subscription services, product analytics and affiliate attribution. Their processing and transfers are described in their privacy policies. We do not send camera analysis or HealthKit records to these providers.</p>
+        <p>PostHog analytics are associated with a pseudonymous app user identifier rather than your name or email. Face-wash and body-pose camera analysis remain local to your device.</p>
 
         <h2>6. Data Retention &amp; Deletion</h2>
         <p>For data stored locally on your device:</p>
@@ -134,14 +146,14 @@
 <strong>Deleting the App</strong> permanently removes all Uply data from your device, including alarms, wake history, streaks, and achievements.</li>
             <li>
 <strong>Within the App</strong>, you can delete your local profile and all associated data from Settings → Account → Delete Account.</li>
-            <li>Deleting the app does not cancel an Apple subscription or automatically delete purchase records held by Apple or RevenueCat. For subscription-data or support-data questions, contact us.</li>
+            <li>Deleting the app does not cancel an Apple subscription or automatically delete records already held by Apple, RevenueCat, PostHog or GoMarketMe. Provider records are retained according to the applicable service policies and project settings. For questions or requests about subscription, analytics, attribution or support data, contact us.</li>
         </ul>
 
         <h2>7. Children's Privacy</h2>
         <p>Uply is not directed at children under the age of 13. We do not knowingly collect personal information from children. The App uses the device camera for mission verification, which requires parental awareness. If you are a parent or guardian and believe your child has used the App inappropriately, please contact us.</p>
 
         <h2>8. Advertising &amp; Website</h2>
-        <p>The current subscription app does not include an advertising SDK. This website does not load third-party analytics scripts or advertising trackers. GitHub Pages hosts the website and may process technical request information under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+        <p>The current subscription app does not show in-app advertisements. It uses product analytics and affiliate attribution as described in Section 2.2. RevenueCat also collects Apple AdServices attribution tokens, where available, to associate subscription outcomes with Apple Ads campaigns; this does not send camera or HealthKit data. This website does not load third-party analytics scripts or advertising trackers. GitHub Pages hosts the website and may process technical request information under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 
         <h2>9. Your Rights</h2>
         <p>Depending on your jurisdiction, you may have rights under applicable data protection laws (e.g., GDPR, CCPA) including the right to:</p>
@@ -151,7 +163,7 @@
             <li>Opt out of tracking and targeted advertising</li>
             <li>Withdraw consent for data processing</li>
         </ul>
-        <p>You can manage camera and HealthKit permissions in iPhone Settings and disable Morning Memories in Uply. For requests concerning subscription information or support correspondence, contact us using the details below.</p>
+        <p>You can manage camera and HealthKit permissions in iPhone Settings and disable Morning Memories in Uply. For requests concerning subscription, analytics, affiliate-attribution information or support correspondence, contact us using the details below.</p>
 
         <h2>10. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Changes will be reflected on this page with an updated "Last Updated" date. Continued use of the App after changes constitutes acceptance of the revised policy.</p>
