@@ -44,7 +44,7 @@
       const current = getSession();
       const {id, started, ...attribution} = current;
       const payload = {
-        api_key: token, distinct_id: id, event,
+        api_key: token, distinct_id: id, event, timestamp: new Date().toISOString(),
         properties: {
           ...attribution, ...properties,
           surface: 'website', analytics_schema_version: 1, is_test: current.source === 'uply_qa',
