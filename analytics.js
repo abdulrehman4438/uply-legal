@@ -47,7 +47,7 @@
         api_key: token, distinct_id: id, event,
         properties: {
           ...attribution, ...properties,
-          surface: 'website', analytics_schema_version: 1,
+          surface: 'website', analytics_schema_version: 1, is_test: current.source === 'uply_qa',
           page, $pathname: page, $current_url: location.origin + page,
           $host: location.hostname, $process_person_profile: false, $geoip_disable: true
         }
