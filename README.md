@@ -25,3 +25,5 @@ python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
 Verify live assets after pushing and wait for GitHub Pages publication before clicking Bing verification or Google's live URL test. Sitemap submission success means accepted for processing, not indexed. A basic Lighthouse SEO score does not measure keyword rankings.
+
+A private website conversion dashboard is configured in the existing Uply project. Customer charts exclude `is_test=true`. QA links use `utm_source=uply_qa`, which explicitly marks those measurement sessions as test traffic. No historical data is backfilled.
